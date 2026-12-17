@@ -6,6 +6,7 @@ import Banner from "../src/components/Banner";
 import Articulo from '../src/components/Articulos';
 import Ofertas  from "../src/components/Ofertas";
 import OfertaDia from '../src/components/OfertaDia';
+import Nav from '../src/components/Nav';
 // import Cart from './Cart';
 const Inicio = ({productos, cargando}) => {
   return (
@@ -13,6 +14,7 @@ const Inicio = ({productos, cargando}) => {
       <Navbar/>
       <OfertaDia/>
       <Slider/>
+      <Nav/>
       <Banner />
       {/* <Cart/> */}
       <Ofertas/>

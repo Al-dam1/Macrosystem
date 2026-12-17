@@ -57,10 +57,10 @@ body {
   margin: 0;
 }
 
-header > article {
+/* header > article {
   margin-bottom: 100px;
   margin-right: 50px;
-}
+} */
 
 .contenido {
   display: flex;
