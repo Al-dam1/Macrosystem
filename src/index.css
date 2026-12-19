@@ -2,13 +2,13 @@
 
 :root {
   /* 🎨 Paleta principal */
-  --bg: #0a0f1e; /* fondo general */
-  --bg-card: rgba(255, 255, 255, 0.05); /* fondo translúcido para glass */
-  --text: #e0e0e0; /* texto principal */
-  --text-muted: #9aa0b2; /* texto secundario */
-  --heading: #ffffff; /* títulos */
-  --accent: #ff7a00; /* color principal */
-  --accent-hover: #ffa94d; /* hover cálido */
+  --bg: #0a0f1e;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --text: #e0e0e0;
+  --text-muted: #9aa0b2;
+  --heading: #ffffff;
+  --accent: #ff7a00;
+  --accent-hover: #ffa94d;
   --accent-border: rgba(255, 122, 0, 0.4);
   --border: rgba(255, 255, 255, 0.1);
   --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
@@ -19,54 +19,65 @@
   --mono: "Fira Code", monospace;
 
   /* 🔘 Botones */
-  --btn-bg: #ff7a00; /* color base */
-  --btn-text: #ffffff; /* texto */
-  --btn-hover-bg: #ffa94d; /* hover */
-  --btn-hover-text: #ffffff; /* texto hover */
-  --btn-radius: 8px; /* bordes redondeados */
+  --btn-bg: #ff7a00;
+  --btn-text: #ffffff;
+  --btn-hover-bg: #ffa94d;
+  --btn-hover-text: #ffffff;
+  --btn-radius: 8px;
   --btn-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 
- /* 🪟 Cards */
- --card-bg: rgba(17, 24, 39, 0.85);
- --card-border: rgba(148, 163, 184, 0.14);
- --card-radius: 12px;
- --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
- 
- /* 🧭 Navbar */
- --nav-bg: rgba(8, 11, 20, 0.88);
- --nav-border: rgba(148, 163, 184, 0.12);
- --nav-link: #E5E7EB;
- --nav-link-hover: #00D9F5;
+  /* 🪟 Cards */
+  --card-bg: rgba(17, 24, 39, 0.85);
+  --card-border: rgba(148, 163, 184, 0.14);
+  --card-radius: 12px;
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 
-   /* 🌈 Gradientes y efectos */
-   --gradient: linear-gradient(135deg, #080B14, #15243B);
-   --glass-blur: blur(12px);
- 
-   /* 🏷️ Estados */
-   --discount: #F43F5E;
-   --success: #22C55E;
+  /* 🧭 Navbar */
+  --nav-bg: rgba(8, 11, 20, 0.88);
+  --nav-border: rgba(148, 163, 184, 0.12);
+  --nav-link: #E5E7EB;
+  --nav-link-hover: #00D9F5;
+
+  /* 🌈 Gradientes y efectos */
+  --gradient: linear-gradient(135deg, #080B14, #15243B);
+  --glass-blur: blur(12px);
+
+  /* 🏷️ Estados */
+  --discount: #F43F5E;
+  --success: #22C55E;
 }
 
+/* 🌍 Estilos generales */
 * {
   box-sizing: border-box;
-  overflow-x: hidden;
- }
-
-body {
-  padding: 0;
-  margin: 0;
 }
 
-/* header > article {
-  margin-bottom: 100px;
-  margin-right: 50px;
-} */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: #0a0f1e;
+}
+
+/* 🧭 Navbar */
+header {
+  position: relative;
+  z-index: 50;
+  width: 100%;
+}
 
 .contenido {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+}
+
+.contenido nav {
+  min-width: 0;
 }
 
 .contenido nav > ul {
@@ -78,78 +89,83 @@ body {
 .contenido a {
   cursor: pointer;
 }
+
 .active {
   text-transform: uppercase;
   color: var(--accent);
   border-bottom: 1px solid var(--accent);
 }
+
 .contenido nav ul a:hover:not(.active) {
   color: var(--accent-hover);
 }
+
+/* 🪟 Contenedor glass */
 .contenedor {
   width: 100%;
   height: auto;
-  margin-top: 20px;
+  margin-top: 0;
   padding: 10px;
   align-items: center;
-  /* Difumina todo lo que está detrás de este elemento */
+
   backdrop-filter: blur(10px);
 
-  /* Borde delgado y semitransparente para simular el brillo del vidrio */
   border: 2px solid rgba(255, 255, 255, 0.5);
 
-  /* Sombra suave para separar la tarjeta del fondo principal */
   box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
 }
+
+/* 👤 Usuario y carrito */
 .contenido-users {
   display: flex;
+  justify-content: flex-end;
   gap: 20px;
   align-items: center;
   margin-right: 35px;
+  flex-shrink: 0;
 }
+
 .label {
   font-size: 12px;
   color: rgba(255, 255, 255, 0.7);
   margin-left: 4px;
 }
+
 .user,
 .cart {
   cursor: pointer;
 }
+
+/* 🛍️ Banner de ofertas */
 article {
   margin-top: 90px;
   padding: 20px;
+
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
+
   border-radius: 10px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
- width: 80%;
+
+  width: 80%;
+  max-width: 100%;
+
   display: flex;
-  justify-content: space-between; /* separa texto e imagen */ 
-  margin-right: 20px; 
-  margin-left: auto; 
+  justify-content: space-between;
+  align-items: center;
+
+  margin-right: 20px;
+  margin-left: auto;
 }
-@media (max-width:360px){
-  article {
-    margin-top: 90px;
-    padding: 10px;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-   width: 90%;
-    display: flex;
-    justify-content: space-between; /* separa texto e imagen */ 
-    margin-left: 40px;
-   
-  }
-}
+
+/* 🏷️ Información de la oferta */
 .oferta {
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
   padding: 20px;
   width: 100%;
+  min-width: 0;
 }
 
 .oferta-span {
@@ -160,49 +176,68 @@ article {
   text-transform: uppercase;
   letter-spacing: 1px;
 }
+
 .oferta-h2 {
   color: #fff;
   font-size: 2rem;
   font-weight: 700;
   font-family: var(--heading-font);
+
   margin: 8px 0;
+
   text-shadow: 0 0 10px rgba(255, 122, 0, 0.3);
 }
+
 .oferta-description {
   font-style: italic;
   font-size: 1rem;
   color: #e0e0e0;
   margin-bottom: 16px;
 }
+
+/* 🔘 Botón de compra */
 .oferta-btn {
   color: var(--btn-text);
   background: var(--btn-bg);
+
   font-size: 15px;
   width: 100px;
-  padding: 12px 12px;
+  height: auto;
+
+  padding: 12px;
   text-align: center;
+
   border-radius: var(--btn-radius);
   box-shadow: var(--btn-shadow);
+
   transition: all 0.3s ease;
-  align-items: center;
+
   margin-top: 5px;
   font-weight: 600;
 }
+
 .oferta-btn a {
   list-style: none;
 }
+
 .oferta-btn:hover {
   background: var(--btn-hover-bg);
   color: var(--btn-hover-text);
   transform: translateY(-2px);
 }
+
+/* 🖱️ Imagen del producto */
 .oferta-img {
-  width: 600px;
+  width: 100%;
+  max-width: 600px;
   height: auto;
-  margin-right: 60px;
+  margin-right: 0;
+  object-fit: contain;
+  min-width: 0;
 }
-/* fondo para el main */
-.fondo-tecnologico{
+
+/* 🌌 Fondo tecnológico */
+.fondo-tecnologico {
   background-image: url('/src/assets/fondo.jpg');
   background-size: cover;
   background-position: center;
@@ -210,7 +245,73 @@ article {
   background-attachment: fixed;
 }
 
+/* 📱 Tablets */
+@media (max-width: 768px) {
+  .contenido-users {
+    margin-right: 0;
+    gap: 12px;
+  }
+
+  article {
+    width: 90%;
+    margin: 40px auto 0;
+    padding: 15px;
+    flex-direction: column;
+  }
+
+  .oferta {
+    padding: 15px;
+  }
+
+  .oferta-img {
+    max-width: 100%;
+  }
+
+  .oferta-h2 {
+    font-size: 1.7rem;
+  }
+}
+
+/* 📱 Celulares pequeños */
+@media (max-width: 360px) {
+  article {
+    margin: 40px auto 0;
+    padding: 10px;
+
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+
+    width: 90%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .contenido-users {
+    gap: 8px;
+    margin-right: 0;
+  }
+
+  .oferta {
+    padding: 10px;
+  }
+
+  .oferta-h2 {
+    font-size: 1.5rem;
+  }
+
+  .oferta-img {
+    width: 100%;
+    max-width: 100%;
+    margin-right: 0;
+  }
+}
+
+/* 🦶 Footer */
 footer {
- 
   color: var(--text);
 }

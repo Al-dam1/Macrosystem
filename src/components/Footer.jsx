@@ -3,8 +3,7 @@ import React from "react";
 const Footer = () => {
   return (
     <footer className="bg-gradient-to-b from-[#02060e] via-[#071e38] via-[#003165] via-[#004494] to-[#0356c5] ">
-      <section className="flex-col items-start grid-cols-3 m-8 md:grid sm:flex sm:justify-center">
-        <div className="text-left">
+<section className="flex-col items-start grid-cols-3 px-8 py-8 md:grid sm:flex sm:justify-center">        <div className="text-left">
           <h2 className="text-2xl text-amber-100 mb-[5px]">Categorias</h2>
           <ul>
             <li>

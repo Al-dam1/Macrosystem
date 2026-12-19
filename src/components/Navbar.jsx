@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { User, ShoppingCart, Menu, X, Search, ChevronDown } from "lucide-react";
 import Logo from '../../src/assets/logo.webp'
 import { Link } from "react-router-dom";
-import './navbar.css'
+
 const Navbar = () => {
   const [MenuMovil, setMenuMovil] = useState(false);
   const [productosAbierto, setProductosAbierto] = useState(false);
@@ -38,7 +38,7 @@ const Navbar = () => {
                     </a>
                   </Link>
 
-                  <ul className="absolute hidden p-2 mt-2 bg-gray-900 group-hover:block menu__nesting w-full h-full">
+                  <ul className="absolute left-0 top-full z-50 hidden min-w-64 h-auto p-3 bg-gray-900 group-hover:block menu__nesting">
                     <li className="menu__inside w-full h-full"><Link to='/Conectividad'>Conectividad</Link>
 
                       <ul className="ml-4">
